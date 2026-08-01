@@ -1,0 +1,176 @@
+[
+  {
+    "id": "personal-care",
+    "name": "Personal Care",
+    "slug": "personal-care",
+    "icon": "sparkles",
+    "description": "Cosmetic ingredients and raw materials for skin care, hair care, colour cosmetics, oral care, and sun care manufacturers.",
+    "image": "assets/images/personal_care.png",
+    "count": 64,
+    "hasProducts": true,
+    "subcategories": [
+      { "name": "Skin Care", "slug": "skincare" },
+      { "name": "Hair Care", "slug": "haircare" },
+      { "name": "Oral Care", "slug": "oralcare" },
+      { "name": "Sun Care", "slug": "suncare" },
+      { "name": "Colour Cosmetics", "slug": "colour-cosmetics" }
+    ]
+  },
+  {
+    "id": "cleaning-fabric",
+    "name": "Cleaning & Fabric Care",
+    "slug": "cleaning-fabric",
+    "icon": "droplet",
+    "description": "Specialty ingredients and fragrances for household cleaning, fabric softeners, institutional and industrial cleaning solutions.",
+    "image": "assets/images/cleaning_fabric.png",
+    "count": 18,
+    "hasProducts": true,
+    "subcategories": [
+      { "name": "Household Cleaning", "slug": "household-cleaning" },
+      { "name": "Laundry Care", "slug": "laundrycare" },
+      { "name": "Car Care", "slug": "carcare" },
+      { "name": "Air Care", "slug": "aircare" },
+      { "name": "Industrial & Institutional Cleaning", "slug": "industrial-institutional-cleaning" }
+    ]
+  },
+  {
+    "id": "fragrance-oils",
+    "name": "Fragrance Oils",
+    "slug": "fragrance-oils",
+    "icon": "wind",
+    "description": "High-quality, unique fragrances for air care, personal care, household, and institutional product manufacturers.",
+    "image": "assets/images/fragrance_oils.png",
+    "count": 17,
+    "hasProducts": true,
+    "subcategories": [
+      { "name": "Fine Fragrances", "slug": "fine-fragrances" },
+      { "name": "Fragrances for Personal Care", "slug": "personalcare" },
+      { "name": "Fragrances for Cleaning & Fabric Care", "slug": "cleaning-fabriccare" },
+      { "name": "Candles, Incense & Air Care Fragrances", "slug": "candles-incense-aircare" },
+      { "name": "Fragrances for Rubber & Paint", "slug": "rubber-paint" },
+      { "name": "Odour Masking Fragrances", "slug": "odour-masking" }
+    ]
+  },
+  {
+    "id": "food-flavors",
+    "name": "Food Flavors",
+    "slug": "food-flavors",
+    "icon": "coffee",
+    "description": "Custom-designed flavors for food, dairy, confectionery, baking, beverage, and pharmaceutical industries.",
+    "image": "assets/images/food_flavors.png",
+    "count": 6,
+    "hasProducts": true,
+    "subcategories": [
+      { "name": "Dairy", "slug": "dairy" },
+      { "name": "Bakery & Confectionery", "slug": "bakery-confectionery" },
+      { "name": "Value Added Tea", "slug": "tea" },
+      { "name": "Beverage", "slug": "beverage" },
+      { "name": "Culinary", "slug": "culinary" },
+      { "name": "Pharmaceutical", "slug": "pharmaceutical" }
+    ]
+  },
+  {
+    "id": "food-additives",
+    "name": "Food Additives",
+    "slug": "food-additives",
+    "icon": "grid",
+    "description": "Specialty food ingredients for dairy, bakery, beverage, confectionery & culinary product development and production.",
+    "image": "assets/images/food_additives.png",
+    "count": 4,
+    "hasProducts": true,
+    "subcategories": [
+      { "name": "Dairy", "slug": "dairy" },
+      { "name": "Bakery", "slug": "bakery" },
+      { "name": "Confectionary", "slug": "confectionary" },
+      { "name": "Beverage", "slug": "beverage" },
+      { "name": "Culinary", "slug": "culinary" },
+      { "name": "Fat & Oil", "slug": "fat-oil" }
+    ]
+  },
+  {
+    "id": "herbal-tea",
+    "name": "Herbal Infusions for Tea",
+    "slug": "herbal-tea",
+    "icon": "feather",
+    "description": "Herbs and spices for herbal infusion teas \u2014 elegant in clarity, rich in taste and fragrance.",
+    "image": "assets/images/herbal_tea.png",
+    "count": 4,
+    "hasProducts": true,
+    "subcategories": [
+      { "name": "Herbs", "slug": "herbs" },
+      { "name": "Spices", "slug": "spices" },
+      { "name": "Fruit Pieces", "slug": "fruitpieces" },
+      { "name": "Flowers", "slug": "flower" }
+    ]
+  },
+  {
+    "id": "paint-coating",
+    "name": "Paint & Coating",
+    "slug": "paint-coating",
+    "icon": "layers",
+    "description": "Additives and raw materials for paint and coating manufacturers \u2014 binders, defoamers, dispersants, pigments, thickeners, and wetting agents.",
+    "image": "assets/images/paint_coating.png",
+    "count": 5,
+    "hasProducts": true,
+    "subcategories": [
+      { "name": "Binders", "slug": "binders" },
+      { "name": "Defoamers", "slug": "defoamers" },
+      { "name": "Dispersants", "slug": "dispersant" },
+      { "name": "Pigments", "slug": "pigments" },
+      { "name": "Thickeners", "slug": "thickeners" },
+      { "name": "Wetting Agents", "slug": "wetting-agents" }
+    ]
+  },
+  {
+    "id": "construction",
+    "name": "Construction",
+    "slug": "construction",
+    "icon": "home",
+    "description": "Raw materials for construction paints, concrete admixtures, grouts, tile adhesives, waterproofing paints, and construction chemicals.",
+    "image": "assets/images/construction_chem.png",
+    "count": 4,
+    "hasProducts": true,
+    "subcategories": [
+      { "name": "Construction Polymers", "slug": "polymer" },
+      { "name": "Defoamers", "slug": "defoamers" },
+      { "name": "Dispersants", "slug": "dispersant" },
+      { "name": "Pigments & Dyes", "slug": "pigments-dyes" },
+      { "name": "Thickeners", "slug": "thickeners" },
+      { "name": "Wetting Agents", "slug": "wetting-agents" }
+    ]
+  },
+  {
+    "id": "rubber-plastic",
+    "name": "Rubber & Plastic",
+    "slug": "rubber-plastic",
+    "icon": "circle",
+    "description": "Raw materials for the polymer and rubber industry \u2014 pigments, resins, mould release agents, activators, antioxidants, paraffin oils, and specialty chemicals.",
+    "image": "assets/images/rubber_plastic.png",
+    "count": 5,
+    "hasProducts": true,
+    "subcategories": [
+      { "name": "Vulcanizing Agents & Accelerators", "slug": "accelerators" },
+      { "name": "Anti-Oxidants", "slug": "antioxidants" },
+      { "name": "Mold Releasing Agents", "slug": "moldreleasingagents" },
+      { "name": "Pigments & Dyes", "slug": "pigments" },
+      { "name": "Other Additives", "slug": "otheradditives" }
+    ]
+  },
+  {
+    "id": "animal-feed",
+    "name": "Animal Feed",
+    "slug": "animal-feed",
+    "icon": "sun",
+    "description": "Innovative feed ingredients and feed additives for the animal nutrition industry, sourced through long-standing supplier relationships.",
+    "image": "assets/images/animal_feed.png",
+    "count": 5,
+    "hasProducts": true,
+    "subcategories": [
+      { "name": "Feed Supplements", "slug": "feed-supplements" },
+      { "name": "Energy Source", "slug": "energy-source" },
+      { "name": "Amino Acids", "slug": "amino-acids" },
+      { "name": "Technological Additives", "slug": "technological-additives" },
+      { "name": "Vitamins", "slug": "vitamins" }
+    ]
+  }
+]

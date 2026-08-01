@@ -1,0 +1,42 @@
+[
+  {
+    "id": "dl-001",
+    "title": "Titanium Dioxide Rutile Grade Technical Data Sheet (TDS)",
+    "type": "TDS",
+    "category": "Paints & Coatings",
+    "fileSize": "1.2 MB",
+    "format": "PDF",
+    "url": "assets/downloads/titanium-dioxide-tds.pdf",
+    "date": "2026-05-10"
+  },
+  {
+    "id": "dl-002",
+    "title": "SLES 70% Material Safety Data Sheet (MSDS)",
+    "type": "MSDS",
+    "category": "Personal Care",
+    "fileSize": "840 KB",
+    "format": "PDF",
+    "url": "assets/downloads/sles70-msds.pdf",
+    "date": "2026-06-01"
+  },
+  {
+    "id": "dl-003",
+    "title": "Aravex Global Product Catalog 2026",
+    "type": "Catalog",
+    "category": "General",
+    "fileSize": "8.5 MB",
+    "format": "PDF",
+    "url": "assets/downloads/aravex-global-catalog-2026.pdf",
+    "date": "2026-01-15"
+  },
+  {
+    "id": "dl-004",
+    "title": "ISO 9001:2015 Quality Management Certificate",
+    "type": "Certificate",
+    "category": "Compliance",
+    "fileSize": "450 KB",
+    "format": "PDF",
+    "url": "assets/downloads/iso9001-certificate.pdf",
+    "date": "2025-11-20"
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ind-personal-care",
+    "title": "Personal Care & Cosmetics",
+    "slug": "personal-care",
+    "icon": "sparkles",
+    "description": "High-purity surfactants, emollients, thickeners, and active botanical ingredients for cosmetics, skincare, and hygiene products.",
+    "productIds": ["prod-002"],
+    "heroImage": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    "id": "ind-food",
+    "title": "Food & Beverage Ingredients",
+    "slug": "food-beverage",
+    "icon": "apple",
+    "description": "Food-grade acidulants, preservatives, sweeteners, emulsifiers, and natural flavoring extracts compliant with FCC/USP standards.",
+    "productIds": ["prod-003"],
+    "heroImage": "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    "id": "ind-paints",
+    "title": "Paints, Coatings & Inks",
+    "slug": "paints-coatings",
+    "icon": "palette",
+    "description": "Premium pigments, opacity agents, binding resins, solvents, and specialty additives for architectural and industrial coatings.",
+    "productIds": ["prod-001", "prod-006"],
+    "heroImage": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    "id": "ind-construction",
+    "title": "Construction Chemicals",
+    "slug": "construction",
+    "icon": "building",
+    "description": "Cellulose ethers, concrete admixtures, water reducers, and polymer binders engineered for modern building materials.",
+    "productIds": ["prod-004"],
+    "heroImage": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    "id": "ind-rubber",
+    "title": "Rubber & Plastics Industry",
+    "slug": "rubber-plastics",
+    "icon": "layers",
+    "description": "Vulcanizing activators, plasticizers, flame retardants, and processing aids for automotive rubber, tires, and polymers.",
+    "productIds": ["prod-006", "prod-001"],
+    "heroImage": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=600&auto=format&fit=crop&q=80"
+  },
+  {
+    "id": "ind-water",
+    "title": "Water & Effluent Treatment",
+    "slug": "water-treatment",
+    "icon": "droplet",
+    "description": "Coagulants, flocculating polymers, scale inhibitors, and biocides for municipal drinking water and industrial effluent plants.",
+    "productIds": ["prod-005"],
+    "heroImage": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&auto=format&fit=crop&q=80"
+  }
+]

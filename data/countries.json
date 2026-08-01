@@ -1,0 +1,10 @@
+[
+  { "code": "US", "name": "United States", "ports": ["Port of Houston", "Port of Los Angeles", "Port of New York / New Jersey"] },
+  { "code": "DE", "name": "Germany", "ports": ["Port of Hamburg", "Port of Bremerhaven"] },
+  { "code": "NL", "name": "Netherlands", "ports": ["Port of Rotterdam"] },
+  { "code": "AE", "name": "United Arab Emirates", "ports": ["Jebel Ali Port", "Khalifa Port"] },
+  { "code": "SG", "name": "Singapore", "ports": ["Port of Singapore"] },
+  { "code": "IN", "name": "India", "ports": ["Jawaharlal Nehru Port (JNPT)", "Mundra Port", "Chennai Port"] },
+  { "code": "BR", "name": "Brazil", "ports": ["Port of Santos", "Port of Paranaguá"] },
+  { "code": "VN", "name": "Vietnam", "ports": ["Hai Phong Port", "Ho Chi Minh Port"] }
+]
