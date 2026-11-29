@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request for Quote (RFQ) — EMINENTT EXPORTS Export Portal</title>
+  <meta name="description" content="Submit a B2B RFQ for chemical raw materials, custom blending, and international export freight. Guaranteed pricing SLA response within 4 hours.">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body style="background-color: #ffffff;">
+
+  <!-- Loading Screen -->
+  <div class="loader-screen">
+    <div class="loader-logo">
+      <div style="font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700; color: var(--primary);">
+        EMINENTT <span style="color: var(--accent);">EXPORTS</span>
+      </div>
+      <div style="font-size: 0.82rem; color: var(--text-grey); margin-top: 6px; letter-spacing: 0.05em; font-weight: 500;">
+        Your Trusted Global Export Partner
+      </div>
+      <div class="loader-spinner"></div>
+    </div>
+  </div>
+
+  
+  <header id="site-header">
+    <div class="nav-wrap">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        EMINENTT <span>EXPORTS</span>
+      </a>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li class="has-mega nav-item">
+            <a href="products.html">Products ▾</a>
+            <div class="mega-menu">
+              <div class="mega-grid">
+                <div class="mega-col">
+                  <h4>Personal Care</h4>
+                  <a href="products.html?cat=personal-care">Surfactants &amp; Co-Surfactants</a>
+                  <a href="products.html?cat=personal-care">Preservatives &amp; Anti-Microbials</a>
+                  <a href="products.html?cat=personal-care">Whitening &amp; Anti-Aging Agents</a>
+                  <a href="products.html?cat=personal-care">Emulsifiers &amp; Fatty Alcohols</a>
+                  <a href="products.html?cat=personal-care">Natural Oils &amp; Extracts</a>
+                </div>
+                <div class="mega-col">
+                  <h4>Food &amp; Beverage</h4>
+                  <a href="products.html?cat=food-flavors">Food Flavors</a>
+                  <a href="products.html?cat=food-additives">Food Additives</a>
+                  <a href="products.html?cat=herbal-tea">Herbal Infusions for Tea</a>
+                </div>
+                <div class="mega-col">
+                  <h4>Industrial Chemicals</h4>
+                  <a href="products.html?cat=paint-coating">Paint &amp; Coating</a>
+                  <a href="products.html?cat=construction">Construction Chemicals</a>
+                  <a href="products.html?cat=rubber-plastic">Rubber &amp; Plastic</a>
+                  <a href="products.html?cat=cleaning-fabric">Cleaning &amp; Fabric Care</a>
+                </div>
+                <div class="mega-col">
+                  <h4>Other Categories</h4>
+                  <a href="products.html?cat=fragrance-oils">Fragrance Oils</a>
+                  <a href="products.html?cat=animal-feed">Animal Feed</a>
+                  <a href="products.html">Browse All Categories →</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="export-logistics.html">Export Logistics</a></li>
+          <li><a href="downloads.html">Downloads</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <div style="display: flex; align-items: center; gap: 14px;">
+        <a href="request-quote.html" class="btn btn-accent active">Request Quote</a>
+        <button id="mobile-toggle" class="mobile-toggle-btn" aria-label="Toggle Mobile Navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-overlay" class="mobile-overlay-backdrop"></div>
+  <div id="mobile-nav" class="mobile-drawer">
+    <div style="padding: 24px;">
+      <h3 style="font-family: var(--font-heading); color: var(--primary); margin-bottom: 20px;">Menu</h3>
+      <ul style="list-style: none; display: flex; flex-direction: column; gap: 14px;">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="products.html">Products Catalog</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="export-logistics.html">Export Logistics</a></li>
+        <li><a href="downloads.html">Downloads</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li style="margin-top: 10px;">
+          <a href="request-quote.html" class="btn btn-accent" style="width: 100%; text-align: center;">Request Quote</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <section style="padding: 140px 0 60px; background: #ffffff; border-bottom: 1px solid var(--border);">
+    <div style="max-width: var(--container-max); margin: 0 auto; padding: 0 var(--container-pad);">
+      <div class="eyebrow">Enterprise RFQ Portal</div>
+      <h1 style="font-size: 2.8rem; margin-bottom: 16px;">Request a Bulk Export Quote</h1>
+      <p style="color: var(--text-grey); max-width: 680px; font-size: 1.1rem;">
+        Get official proforma pricing, lead times, and shipping terms directly from our export logistics team.
+      </p>
+    </div>
+  </section>
+
+  <section style="padding: 60px 0 100px; background: #ffffff;">
+    <div style="max-width: var(--container-max); margin: 0 auto; padding: 0 var(--container-pad);">
+      <div class="quote-layout">
+        <div>
+          <form data-validate style="display: grid; gap: 24px;">
+            <!-- Step 1: Corporate Info -->
+            <div style="padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: #ffffff;">
+              <h3 style="margin-bottom: 20px; font-family: var(--font-heading); color: var(--primary);">1. Buyer & Company Profile</h3>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                  <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">Full Name *</label>
+                  <input type="text" required placeholder="John Doe" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+                </div>
+                <div class="form-group">
+                  <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">Corporate Email *</label>
+                  <input type="email" required placeholder="john@company.com" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+                </div>
+                <div class="form-group">
+                  <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">Company Name *</label>
+                  <input type="text" required placeholder="Global Chemicals Corp" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+                </div>
+                <div class="form-group">
+                  <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">Phone / WhatsApp *</label>
+                  <input type="tel" required placeholder="+1 555 0199" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Product & Quantity Specs -->
+            <div style="padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: #ffffff;">
+              <h3 style="margin-bottom: 20px; font-family: var(--font-heading); color: var(--primary);">2. Product Specifications</h3>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                  <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">Product Name *</label>
+                  <input type="text" id="rfq-product-name" required placeholder="e.g. Titanium Dioxide Rutile" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+                </div>
+                <div class="form-group">
+                  <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">CAS Registry Number</label>
+                  <input type="text" id="rfq-cas" placeholder="e.g. 13463-67-7" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+                </div>
+                <div class="form-group">
+                  <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">Quantity Required (Metric Tons) *</label>
+                  <input type="number" id="rfq-qty" required value="20" min="1" style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+                </div>
+                <div class="form-group">
+                  <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">Packaging Preference</label>
+                  <select style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+                    <option>25kg Multi-Layer Bags</option>
+                    <option>200kg Steel / Plastic Drums</option>
+                    <option>1000kg IBC Totes</option>
+                    <option>Bulk Flexitanks (Liquid)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Logistics & Incoterms -->
+            <div style="padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: #ffffff;">
+              <h3 style="margin-bottom: 20px; font-family: var(--font-heading); color: var(--primary);">3. Export & Logistics Preferences</h3>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="form-group">
+                  <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">Destination Port of Discharge *</label>
+                  <select id="rfq-port" required style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+                    <option value="">Select Destination Port</option>
+                    <option value="Rotterdam">Port of Rotterdam (Netherlands)</option>
+                    <option value="Houston">Port of Houston (USA)</option>
+                    <option value="Jebel Ali">Jebel Ali Port (UAE)</option>
+                    <option value="Singapore">Port of Singapore</option>
+                    <option value="JNPT">JNPT Port (India)</option>
+                    <option value="Santos">Port of Santos (Brazil)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px;">Incoterm 2020 *</label>
+                  <select id="rfq-incoterm" required style="width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm);">
+                    <option value="CIF">CIF (Cost, Insurance & Freight)</option>
+                    <option value="FOB">FOB (Free on Board)</option>
+                    <option value="CFR">CFR (Cost & Freight)</option>
+                    <option value="DDP">DDP (Delivered Duty Paid)</option>
+                    <option value="EXW">EXW (Ex Works)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="file-upload" style="margin-top: 20px; padding: 24px; border: 2px dashed var(--border); text-align: center; border-radius: var(--radius-sm); cursor: pointer;">
+                <input type="file" style="display: none;">
+                <p class="file-upload-label" style="font-size: 0.9rem; color: var(--text-grey);">
+                  📁 Drag & Drop specification sheet / PO draft or click to upload (.pdf, .docx, .png)
+                </p>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-accent" style="padding: 16px; font-size: 1rem; width: 100%;">Submit Formal Request for Quote →</button>
+          </form>
+        </div>
+
+        <!-- RFQ Estimation Sidebar -->
+        <aside class="quote-sidebar">
+          <div class="quote-sidebar-card">
+            <h4 style="font-family: var(--font-heading); color: var(--primary);">Instant RFQ Summary</h4>
+            <div style="margin: 20px 0; padding-bottom: 16px; border-bottom: 1px solid var(--border);">
+              <div style="font-size: 0.85rem; color: var(--text-grey);">Estimated Dispatch Lead Time</div>
+              <strong id="est-lead-time" style="font-size: 1.1rem; color: var(--primary);">7 - 12 Business Days</strong>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+              <div style="font-size: 0.85rem; color: var(--text-grey);">Response SLA</div>
+              <strong id="est-sla" style="font-size: 0.95rem; color: var(--success);">✓ SLA Guaranteed Response within 4 Hours</strong>
+            </div>
+
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.88rem; color: var(--text-grey);">
+              <li>✓ Includes ISO 9001 Batch Testing</li>
+              <li>✓ Full COA & REACH Dossier</li>
+              <li>✓ Custom Labeling & Palletizing</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form Success Modal -->
+  <div id="form-success-modal" class="modal-overlay">
+    <div style="background: #ffffff; max-width: 480px; width: 90%; border-radius: var(--radius); padding: 36px; text-align: center;">
+      <div style="font-size: 3rem; color: var(--success); margin-bottom: 10px;">✓</div>
+      <h3 style="font-family: var(--font-heading); margin-bottom: 10px;">RFQ Received Successfully!</h3>
+      <p style="color: var(--text-grey); font-size: 0.95rem; margin-bottom: 20px;">
+        Your inquiry reference ID is <strong>#RFQ-2026-8942</strong>. Our export trade manager will email you the official proforma offer within 4 hours.
+      </p>
+      <button class="btn btn-primary modal-close" style="width: 100%;">Close</button>
+    </div>
+  </div>
+
+  <!-- Full Width Footer -->
+  <footer style="background: var(--primary-dark); color: #ffffff; padding: 80px 0 30px;">
+    <div style="max-width: var(--container-max); margin: 0 auto; padding: 0 var(--container-pad);">
+      <div style="display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 48px; margin-bottom: 60px;">
+        <div>
+          <div style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: #fff; margin-bottom: 16px;">
+            EMINENTT <span style="color: var(--accent);">EXPORTS</span>
+          </div>
+          <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem; max-width: 340px; margin-bottom: 24px;">
+            Premier international trade corporation specializing in bulk chemical export, technical raw material distribution, and supply chain logistics.
+          </p>
+        </div>
+        <div>
+          <h4 style="color: #fff; font-size: 1rem; margin-bottom: 20px;">Quick Links</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem;">
+            <li><a href="about.html" style="color: rgba(255,255,255,0.7); text-decoration: none;">About Us</a></li>
+            <li><a href="products.html" style="color: rgba(255,255,255,0.7); text-decoration: none;">Product Catalog</a></li>
+            <li><a href="industries.html" style="color: rgba(255,255,255,0.7); text-decoration: none;">Industries</a></li>
+            <li><a href="export-logistics.html" style="color: rgba(255,255,255,0.7); text-decoration: none;">Export Logistics</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color: #fff; font-size: 1rem; margin-bottom: 20px;">Compliance</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem;">
+            <li><a href="certifications.html" style="color: rgba(255,255,255,0.7); text-decoration: none;">ISO 9001:2015</a></li>
+            <li><a href="certifications.html" style="color: rgba(255,255,255,0.7); text-decoration: none;">EU REACH Compliance</a></li>
+            <li><a href="downloads.html" style="color: rgba(255,255,255,0.7); text-decoration: none;">TDS &amp; MSDS Center</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color: #fff; font-size: 1rem; margin-bottom: 20px;">Legal &amp; Support</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem;">
+            <li><a href="contact.html" style="color: rgba(255,255,255,0.7); text-decoration: none;">Contact Us</a></li>
+            <li><a href="privacy.html" style="color: rgba(255,255,255,0.7); text-decoration: none;">Privacy Policy</a></li>
+            <li><a href="terms.html" style="color: rgba(255,255,255,0.7); text-decoration: none;">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; text-align: center; color: rgba(255,255,255,0.5); font-size: 0.85rem;">
+        © 2026 Eminentt Exports. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button id="totop-btn" class="float-btn" style="bottom: 94px; background: var(--primary); color: #fff;">&uarr;</button>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor"></div>
+
+  <script src="js/core.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/forms.js"></script>
+  <script src="js/extras.js"></script>
+  <script src="js/rfq-calculator.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('product')) {
+        document.getElementById('rfq-product-name').value = params.get('product');
+      }
+      if (params.get('cas')) {
+        document.getElementById('rfq-cas').value = params.get('cas');
+      }
+    });
+  </script>
+</body>
+</html>
