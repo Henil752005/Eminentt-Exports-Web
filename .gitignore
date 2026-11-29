@@ -36,6 +36,10 @@ yarn-error.log*
 # vercel
 .vercel
 
+# Persistent catalogue database and uploaded images
+/data/
+/public/uploads/catalogue/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
