@@ -50,11 +50,20 @@ export default function RFQForm({ categories, products }: { categories: Catalogu
       if (!requestedProduct) return;
       const selected = products.find((product) => product.slug === requestedProduct || product.name === requestedProduct);
       const selectedCategory = categories.find((category) => category.name === requestedProduct);
+      const selectedSubcategory = categories.flatMap((category) => category.subcategories).find((subcategory) => subcategory.name === requestedProduct);
       if (selected) setFormData((previous) => ({ ...previous, product: selected.name }));
       else if (selectedCategory) setFormData((previous) => ({ ...previous, product: selectedCategory.name }));
+      else if (selectedSubcategory) setFormData((previous) => ({ ...previous, product: selectedSubcategory.name }));
     });
     return () => window.cancelAnimationFrame(frame);
   }, [categories, products]);
+
+  const selectedProduct = products.find((product) => product.name === formData.product);
+  const categoryFromSubcategory = categories.find((category) => category.subcategories.some((subcategory) => subcategory.name === formData.product));
+  const selectedCategory = categories.find((category) => category.id === selectedProduct?.categoryId) || categories.find((category) => category.name === formData.product) || categoryFromSubcategory;
+  const selectedSubcategory = selectedProduct
+    ? selectedCategory?.subcategories.find((subcategory) => subcategory.id === selectedProduct.subcategoryId)
+    : categoryFromSubcategory?.subcategories.find((subcategory) => subcategory.name === formData.product);
 
   const validate = () => {
     const newErrors: ErrorsState = {};
@@ -76,6 +85,19 @@ export default function RFQForm({ categories, products }: { categories: Catalogu
     e.preventDefault();
     if (validate()) {
       const subject = `Quote request: ${formData.product} — ${formData.company}`;
+      const productContext = selectedProduct
+        ? [
+            `Category: ${selectedProduct.categoryName || "Not provided"}`,
+            `Subcategory: ${selectedProduct.subcategoryName || "Not provided"}`,
+            selectedProduct.chemicalName && `Chemical name: ${selectedProduct.chemicalName}`,
+            selectedProduct.casNumber && `CAS number: ${selectedProduct.casNumber}`,
+            selectedProduct.grade && `Listed grade: ${selectedProduct.grade}`,
+          ].filter((line): line is string => Boolean(line))
+        : selectedSubcategory
+          ? [`Category: ${selectedCategory?.name || "Not provided"}`, `Subcategory: ${selectedSubcategory.name}`]
+          : selectedCategory
+            ? [`Category: ${selectedCategory.name}`]
+            : [];
       const body = [
         `Name: ${formData.name}`,
         `Company: ${formData.company}`,
@@ -83,6 +105,7 @@ export default function RFQForm({ categories, products }: { categories: Catalogu
         `Phone / WhatsApp: ${formData.phone || "Not provided"}`,
         `Country: ${formData.country}`,
         `Product: ${formData.product}`,
+        ...productContext,
         `Quantity: ${formData.quantity ? `${formData.quantity} ${formData.unit}` : "Not provided"}`,
         `Destination: ${formData.destination || "Not provided"}`,
         `Packaging: ${formData.packaging || "Not provided"}`,
@@ -241,7 +264,9 @@ export default function RFQForm({ categories, products }: { categories: Catalogu
                       <option value="">Select a Product *</option>
                       {products.length > 0 && <optgroup label="Products">{products.map((product) => <option key={product.id} value={product.name}>{product.name}</option>)}</optgroup>}
                       <optgroup label="Product categories">{categories.map((category) => <option key={category.id} value={category.name}>{category.name}</option>)}</optgroup>
+                      <optgroup label="Subcategories">{categories.flatMap((category) => category.subcategories.map((subcategory) => <option key={subcategory.id} value={subcategory.name}>{category.name} · {subcategory.name}</option>))}</optgroup>
                     </select>
+                    {formData.product && <p className="mt-2 text-xs text-text-muted" aria-live="polite">{selectedProduct ? [selectedProduct.categoryName, selectedProduct.subcategoryName].filter(Boolean).join(" · ") : selectedSubcategory ? [selectedCategory?.name, selectedSubcategory.name].filter(Boolean).join(" · ") : selectedCategory?.name}</p>}
                     {errors.product && (
                       <p className="text-red-500 text-xs mt-1.5 ml-1">
                         {errors.product}

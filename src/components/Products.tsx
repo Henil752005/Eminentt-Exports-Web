@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { CatalogueCategory } from "@/lib/server/catalogue";
@@ -9,8 +10,27 @@ import { ArrowRightIcon } from "@/components/Icons";
 export default function Products({ categories }: { categories: CatalogueCategory[] }) {
   const { ref: headerRef, visible: headerVisible } = useReveal(0.1);
   const { ref: gridRef, visible: gridVisible } = useReveal(0.1);
-  const chemicals = categories.filter((item) => /chemical|petrochemical|fertilizer/i.test(item.name));
-  const industrialRaw = categories.filter((item) => !chemicals.includes(item));
+  const [search, setSearch] = useState("");
+  const [application, setApplication] = useState("");
+  const applications = useMemo(
+    () => [...new Set(categories.flatMap((category) => category.applications))].sort((a, b) => a.localeCompare(b)),
+    [categories],
+  );
+  const visibleCategories = useMemo(() => {
+    const query = search.trim().toLocaleLowerCase();
+    return categories.filter((category) => {
+      const matchesApplication = !application || category.applications.includes(application);
+      const searchableText = [
+        category.name,
+        category.description,
+        ...category.applications,
+        ...category.subcategories.map((subcategory) => subcategory.name),
+      ].join(" ").toLocaleLowerCase();
+      return matchesApplication && (!query || searchableText.includes(query));
+    });
+  }, [application, categories, search]);
+  const chemicals = visibleCategories.filter((item) => /chemical|petrochemical|fertilizer/i.test(item.name));
+  const industrialRaw = visibleCategories.filter((item) => !chemicals.includes(item));
 
   function categoryCard(category: CatalogueCategory, index: number) {
     return <article key={category.id} className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-navy/[0.06] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-champagne/20 hover:shadow-[0_20px_60px_rgba(10,22,40,0.12)] ${gridVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"}`} style={{ transitionDelay: `${Math.min(index, 5) * 70}ms` }}>
@@ -34,8 +54,23 @@ export default function Products({ categories }: { categories: CatalogueCategory
       <div ref={headerRef} className={`mx-auto mb-14 max-w-3xl text-center transition-all duration-700 sm:mb-18 md:mb-20 ${headerVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"}`}>
         <h2 className="mb-4 text-3xl font-bold text-navy sm:mb-6 sm:text-4xl md:text-5xl">Our Products</h2><div className="mx-auto mb-4 h-1 w-24 bg-gradient-to-r from-transparent via-champagne to-transparent sm:mb-6"/><p className="mx-auto max-w-2xl px-2 text-base text-text-secondary sm:px-0 sm:text-lg">Industrial materials sourced with quality, consistency and global supply requirements in mind.</p>
       </div>
+      <div className="mx-auto mb-8 grid max-w-4xl gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(220px,0.55fr)] sm:gap-4">
+        <div>
+          <label htmlFor="catalogue-search" className="sr-only">Search product categories</label>
+          <input id="catalogue-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search categories, subcategories, applications" className="form-input" />
+        </div>
+        <div>
+          <label htmlFor="catalogue-application" className="sr-only">Filter by application</label>
+          <select id="catalogue-application" value={application} onChange={(event) => setApplication(event.target.value)} className="form-input">
+            <option value="">All applications</option>
+            {applications.map((item) => <option key={item} value={item}>{item}</option>)}
+          </select>
+        </div>
+      </div>
+      <p className="mb-6 text-center text-sm text-text-muted" aria-live="polite">{visibleCategories.length} {visibleCategories.length === 1 ? "category" : "categories"} shown</p>
       <div ref={gridRef} className="space-y-12 sm:space-y-16">
         {categoryGroup("Chemicals",chemicals,0)}{categoryGroup("Industrial Raw Materials",industrialRaw,chemicals.length)}
+        {visibleCategories.length === 0 && <div className="rounded-2xl border border-dashed border-navy/15 bg-white p-8 text-center"><p className="text-sm text-text-secondary">No categories match those filters.</p><button type="button" onClick={() => { setSearch(""); setApplication(""); }} className="mt-3 text-sm font-semibold text-navy underline decoration-champagne underline-offset-4">Clear filters</button></div>}
         {!categories.length && <div className="rounded-2xl border border-dashed border-navy/15 bg-white p-10 text-center text-sm text-text-secondary">Our catalogue is being updated. Contact us for product availability.</div>}
       </div>
     </div></div>
