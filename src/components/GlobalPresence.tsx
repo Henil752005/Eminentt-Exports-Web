@@ -52,12 +52,12 @@ export default function GlobalPresence() {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="mb-6 text-center sm:mb-8"
         >
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-champagne">Our reach</p>
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-champagne">Trade corridors</p>
           <h2 className="text-3xl font-bold leading-tight text-navy sm:text-4xl md:text-5xl">
             Rooted in India. Ready for the world<span className="text-champagne">.</span>
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-text-secondary sm:text-base">
-            Connecting Indian supply with buyers across established trade corridors and growing markets.
+            Illustrative routes from India. Destination availability is confirmed for each enquiry.
           </p>
         </motion.div>
 

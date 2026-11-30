@@ -13,7 +13,7 @@ const LOGISTICS_CARDS = [
     icon: MapPinIcon,
     label: "Origin",
     value: "India",
-    sublabel: "Multiple ports of origin",
+    sublabel: "Indian supply origin",
   },
   {
     icon: ShipIcon,
@@ -25,13 +25,13 @@ const LOGISTICS_CARDS = [
     icon: FileTextIcon,
     label: "Documentation",
     value: "Export Documentation",
-    sublabel: "Full compliance support",
+    sublabel: "Requirements confirmed per enquiry",
   },
   {
     icon: GlobeIcon,
     label: "Destination",
-    value: "Global Markets",
-    sublabel: "Worldwide delivery network",
+    value: "By Destination",
+    sublabel: "Availability confirmed per enquiry",
   },
 ] as const;
 

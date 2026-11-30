@@ -3,19 +3,40 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import type { CatalogueCategory } from "@/lib/server/catalogue";
+import type { CatalogueCategory, CatalogueProduct } from "@/lib/server/catalogue";
+import ProductCard from "@/components/catalogue/ProductCard";
 import { useReveal } from "@/lib/hooks";
 import { ArrowRightIcon } from "@/components/Icons";
 
-export default function Products({ categories }: { categories: CatalogueCategory[] }) {
+export default function Products({ categories, products = [] }: { categories: CatalogueCategory[]; products?: CatalogueProduct[] }) {
   const { ref: headerRef, visible: headerVisible } = useReveal(0.1);
   const { ref: gridRef, visible: gridVisible } = useReveal(0.1);
   const [search, setSearch] = useState("");
   const [application, setApplication] = useState("");
   const applications = useMemo(
-    () => [...new Set(categories.flatMap((category) => category.applications))].sort((a, b) => a.localeCompare(b)),
-    [categories],
+    () => [...new Set([...categories.flatMap((category) => category.applications), ...products.flatMap((product) => product.applications)])].sort((a, b) => a.localeCompare(b)),
+    [categories, products],
   );
+  const matchingProducts = useMemo(() => {
+    const query = search.trim().toLocaleLowerCase();
+    return products.filter((product) => {
+      const productCategory = categories.find((category) => category.id === product.categoryId);
+      const matchesApplication = !application || product.applications.includes(application) || productCategory?.applications.includes(application);
+      const searchableText = [
+        product.name,
+        product.chemicalName,
+        product.casNumber,
+        product.hsCode,
+        product.grade,
+        product.shortDescription,
+        product.fullDescription,
+        product.categoryName,
+        product.subcategoryName,
+        ...product.applications,
+      ].join(" ").toLocaleLowerCase();
+      return matchesApplication && (!query || searchableText.includes(query));
+    });
+  }, [application, categories, products, search]);
   const visibleCategories = useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
     return categories.filter((category) => {
@@ -25,10 +46,11 @@ export default function Products({ categories }: { categories: CatalogueCategory
         category.description,
         ...category.applications,
         ...category.subcategories.map((subcategory) => subcategory.name),
+        ...products.filter((product) => product.categoryId === category.id).flatMap((product) => [product.name, product.chemicalName, product.casNumber, product.hsCode, product.grade, ...product.applications]),
       ].join(" ").toLocaleLowerCase();
       return matchesApplication && (!query || searchableText.includes(query));
     });
-  }, [application, categories, search]);
+  }, [application, categories, products, search]);
   const chemicals = visibleCategories.filter((item) => /chemical|petrochemical|fertilizer/i.test(item.name));
   const industrialRaw = visibleCategories.filter((item) => !chemicals.includes(item));
 
@@ -57,7 +79,7 @@ export default function Products({ categories }: { categories: CatalogueCategory
       <div className="mx-auto mb-8 grid max-w-4xl gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(220px,0.55fr)] sm:gap-4">
         <div>
           <label htmlFor="catalogue-search" className="sr-only">Search product categories</label>
-          <input id="catalogue-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search categories, subcategories, applications" className="form-input" />
+          <input id="catalogue-search" type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search products, CAS, grade, category, application" className="form-input" />
         </div>
         <div>
           <label htmlFor="catalogue-application" className="sr-only">Filter by application</label>
@@ -67,10 +89,11 @@ export default function Products({ categories }: { categories: CatalogueCategory
           </select>
         </div>
       </div>
-      <p className="mb-6 text-center text-sm text-text-muted" aria-live="polite">{visibleCategories.length} {visibleCategories.length === 1 ? "category" : "categories"} shown</p>
+      <p className="mb-6 text-center text-sm text-text-muted" aria-live="polite">{matchingProducts.length > 0 ? `${matchingProducts.length} ${matchingProducts.length === 1 ? "product" : "products"} · ` : ""}{visibleCategories.length} {visibleCategories.length === 1 ? "category" : "categories"}</p>
       <div ref={gridRef} className="space-y-12 sm:space-y-16">
+        {matchingProducts.length > 0 && <div><div className="mb-8 flex items-center gap-3 sm:mb-10 sm:gap-4"><h3 className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.2em] text-champagne">Matching products</h3><div className="h-px flex-1 bg-gradient-to-r from-champagne/50 to-transparent"/></div><div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-7">{matchingProducts.map((product) => <ProductCard key={product.id} product={product}/>)}</div></div>}
         {categoryGroup("Chemicals",chemicals,0)}{categoryGroup("Industrial Raw Materials",industrialRaw,chemicals.length)}
-        {visibleCategories.length === 0 && <div className="rounded-2xl border border-dashed border-navy/15 bg-white p-8 text-center"><p className="text-sm text-text-secondary">No categories match those filters.</p><button type="button" onClick={() => { setSearch(""); setApplication(""); }} className="mt-3 text-sm font-semibold text-navy underline decoration-champagne underline-offset-4">Clear filters</button></div>}
+        {visibleCategories.length === 0 && matchingProducts.length === 0 && <div className="rounded-2xl border border-dashed border-navy/15 bg-white p-8 text-center"><p className="text-sm text-text-secondary">No products or categories match those filters.</p><button type="button" onClick={() => { setSearch(""); setApplication(""); }} className="mt-3 text-sm font-semibold text-navy underline decoration-champagne underline-offset-4">Clear filters</button></div>}
         {!categories.length && <div className="rounded-2xl border border-dashed border-navy/15 bg-white p-10 text-center text-sm text-text-secondary">Our catalogue is being updated. Contact us for product availability.</div>}
       </div>
     </div></div>

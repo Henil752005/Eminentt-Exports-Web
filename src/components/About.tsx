@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { COMPANY, ABOUT_CARDS, DOWNLOADS } from "@/lib/config";
+import { COMPANY, ABOUT_CARDS } from "@/lib/config";
 import { useReveal } from "@/lib/hooks";
-import { DynamicIcon, DownloadIcon } from "@/components/Icons";
+import { DynamicIcon } from "@/components/Icons";
 
 export default function About() {
   const { ref, visible } = useReveal(0.15);
@@ -27,33 +27,17 @@ export default function About() {
             <div className="space-y-4 sm:space-y-6 text-base sm:text-lg text-text-secondary leading-relaxed mb-8 sm:mb-10">
               <p>
                 {COMPANY.name} connects international buyers with reliable
-                Indian sources for premium chemicals and industrial raw
-                materials. We bridge the gap between global demand and domestic
-                manufacturing excellence.
+                Indian sources for chemicals and industrial raw materials.
               </p>
               <p>
-                With a deep understanding of international trade, our focus is on
-                ensuring reliable sourcing, uncompromised quality, efficient
-                logistics, and flawless documentation. We don&apos;t just supply
-                products — we build enduring relationships based on trust,
-                transparency, and mutual growth.
+                We coordinate sourcing and export requirements around each
+                buyer&apos;s product specifications, packaging, and destination.
               </p>
               <p>
-                Our rigorous quality control and robust supply chain networks
-                guarantee that you receive exactly what you need, when you need
-                it, anywhere in the world.
+                Product details, availability, and shipping requirements are
+                confirmed for each enquiry.
               </p>
             </div>
-
-            <a
-              href={DOWNLOADS.companyProfilePdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary inline-flex items-center gap-2"
-            >
-              <DownloadIcon size={18} />
-              <span>Download Company Profile</span>
-            </a>
           </div>
 
           {/* Right Side: Glass feature cards */}

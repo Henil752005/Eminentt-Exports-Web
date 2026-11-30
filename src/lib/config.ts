@@ -26,17 +26,8 @@ export const CONTACT = {
   googleMapsEmbed: "", // Paste your Google Maps embed URL here
 } as const;
 
-export const DOWNLOADS = {
-  companyProfilePdf: "/downloads/company-profile.pdf",
-  productCataloguePdf: "/downloads/product-catalogue.pdf",
-} as const;
-
-export const STATS = [
-  { label: "Years of Experience", value: "XX", suffix: "+" },
-  { label: "Countries Served", value: "XX", suffix: "+" },
-  { label: "Product Categories", value: "XX", suffix: "+" },
-  { label: "Global Shipments", value: "XX", suffix: "+" },
-] as const;
+// Add only confirmed business figures. The homepage omits this section while empty.
+export const STATS: { label: string; value: string; suffix?: string }[] = [];
 
 export const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -334,34 +325,6 @@ export const INDUSTRIES = [
     name: "Trading & Distribution",
     description: "Global commodity trading and distribution",
     icon: "arrowUpRight",
-  },
-] as const;
-
-export const CERTIFICATIONS = [
-  {
-    title: "Quality Certifications",
-    description: "Industry-standard quality management certifications.",
-    placeholder: "Certification details to be updated",
-  },
-  {
-    title: "Compliance Documentation",
-    description: "Regulatory compliance and documentation support.",
-    placeholder: "Compliance details to be updated",
-  },
-  {
-    title: "Product Specifications",
-    description: "Detailed product specification sheets and COA.",
-    placeholder: "Specification details to be updated",
-  },
-  {
-    title: "Testing & Inspection",
-    description: "Third-party testing and inspection documentation.",
-    placeholder: "Testing details to be updated",
-  },
-  {
-    title: "Export Documentation",
-    description: "Complete export documentation and trade compliance.",
-    placeholder: "Export documentation details to be updated",
   },
 ] as const;
 

@@ -10,37 +10,39 @@ import {
   ArrowRightIcon,
 } from "@/components/Icons";
 
+const hasConfiguredValue = (value: string) => Boolean(value.trim()) && !/(your company|placeholder|x{2,}|pin code)/i.test(value);
+
 const CONTACT_CARDS = [
-  {
+  ...(hasConfiguredValue(CONTACT.address) ? [{
     icon: MapPinIcon,
     label: "Office",
     value: CONTACT.address,
     href: undefined as string | undefined,
-  },
-  {
+  }] : []),
+  ...(hasConfiguredValue(CONTACT.email) ? [{
     icon: MailIcon,
     label: "Email",
     value: CONTACT.email,
     href: `mailto:${CONTACT.email}`,
-  },
-  {
+  }] : []),
+  ...(hasConfiguredValue(CONTACT.phone) ? [{
     icon: PhoneIcon,
     label: "Phone",
     value: CONTACT.phone,
     href: `tel:${CONTACT.phone.replace(/[^+\d]/g, "")}`,
-  },
-  {
+  }] : []),
+  ...(hasConfiguredValue(CONTACT.whatsapp) ? [{
     icon: WhatsAppIcon,
     label: "WhatsApp",
     value: CONTACT.whatsapp,
     href: `https://wa.me/${CONTACT.whatsapp.replace(/[^0-9]/g, "")}`,
-  },
+  }] : []),
 ];
 
 export default function Contact() {
   const { ref: headerRef, visible: headerVisible } = useReveal();
   const { ref: cardsRef, visible: cardsVisible } = useReveal();
-  const { ref: mapRef, visible: mapVisible } = useReveal();
+  const hasOfficeAddress = hasConfiguredValue(CONTACT.address);
 
   return (
     <section id="contact" className="section-gradient-navy pt-16 sm:pt-20 md:pt-24 pb-6 sm:pb-8 md:pb-8">
@@ -102,12 +104,9 @@ export default function Contact() {
           })}
         </div>
 
-        {/* Map Embed */}
-        <div
-          ref={mapRef}
-          className={`w-full transition-all duration-700 ${mapVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
-        >
-          {CONTACT.googleMapsEmbed ? (
+        {/* Only show a map once a real location embed is configured. */}
+        {CONTACT.googleMapsEmbed && (
+          <div className="w-full">
             <iframe
               src={CONTACT.googleMapsEmbed}
               className="w-full h-64 md:h-80 rounded-2xl border-0"
@@ -116,19 +115,12 @@ export default function Contact() {
               referrerPolicy="no-referrer-when-downgrade"
               title="Office location"
             />
-          ) : (
-            <div className="w-full h-64 md:h-80 rounded-2xl glass-dark flex flex-col items-center justify-center gap-3 border border-white/5">
-              <MapPinIcon className="text-white/20" size={40} />
-              <span className="text-white/40 text-sm">
-                Google Maps — Add your embed URL in config
-              </span>
-            </div>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-8 sm:mt-10">
-          <a
+          {hasOfficeAddress && <a
             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONTACT.address)}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -136,7 +128,7 @@ export default function Contact() {
           >
             Get Directions
             <ArrowRightIcon size={16} />
-          </a>
+          </a>}
           <a
             href="#rfq"
             onClick={(e) => {

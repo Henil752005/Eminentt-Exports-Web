@@ -27,8 +27,7 @@ export default function ExportProcess() {
             From Source to Destination
           </h2>
           <p className="text-white/70 max-w-2xl mb-8 text-lg">
-            Our seamless export process ensures your products arrive safely,
-            efficiently, and on time.
+            We coordinate sourcing, packaging, documentation, and shipping requirements for each enquiry.
           </p>
           <div className="w-24 h-1 bg-champagne rounded-full" />
         </div>

@@ -5,6 +5,7 @@ import { WhatsAppIcon } from "@/components/Icons";
 
 export default function WhatsAppButton() {
   const phoneNumber = CONTACT.whatsapp.replace(/[^0-9]/g, "");
+  if (phoneNumber.length < 8) return null;
   const message = encodeURIComponent(CONTACT.whatsappMessage);
   const url = `https://wa.me/${phoneNumber}?text=${message}`;
 

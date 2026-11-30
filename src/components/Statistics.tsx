@@ -47,6 +47,8 @@ function StatCard({ stat, index, visible }: StatProps) {
 export default function Statistics() {
   const { ref: sectionRef, visible: sectionVisible } = useReveal(0.1);
 
+  if (STATS.length === 0) return null;
+
   return (
     <section className="py-14 sm:py-18 md:py-24" ref={sectionRef}>
       <div className="container-premium">

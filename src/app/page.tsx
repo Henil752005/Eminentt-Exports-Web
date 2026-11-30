@@ -29,7 +29,7 @@ export default function Home() {
         <Hero />
         <Statistics />
         <About />
-        <Products categories={categories} />
+        <Products categories={categories} products={products} />
         <WhyUs />
         <Quality />
         <ExportProcess />

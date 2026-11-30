@@ -21,8 +21,7 @@ export default function Industries() {
           </h2>
           <div className="w-24 h-1 bg-champagne mx-auto rounded-full mb-6" />
           <p className="text-text-secondary max-w-2xl mx-auto">
-            Supplying essential chemicals and raw materials across diverse
-            industrial sectors worldwide.
+            Explore the industrial sectors connected to our chemical and raw material categories.
           </p>
         </div>
 
